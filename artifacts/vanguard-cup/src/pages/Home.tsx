@@ -138,14 +138,19 @@ export function Home() {
         </motion.div>
 
         {/* Staff demo hint */}
-        {isSignedIn && !isStaff && (
+        {!isStaff && (
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
             className="mt-6 text-xs text-muted-foreground/60 font-mono text-center"
           >
-            Staff demo: sign in with <span className="text-primary/60">staff@vanguard26.com</span> for Command Center access
+            Command Center demo: create an account at{" "}
+            <span className="text-primary/60">/staff/sign-up</span> or sign in with{" "}
+            <span className="text-primary/60">staff@vanguard26.com</span> /{" "}
+            <span className="text-primary/60">ops@vanguard26.com</span> /{" "}
+            <span className="text-primary/60">security@vanguard26.com</span>{" "}
+            (password: <span className="text-primary/60">Vanguard2026!</span>)
           </motion.p>
         )}
 

@@ -1,5 +1,9 @@
 import app from "./app";
 import { logger } from "./lib/logger";
+import { seedDemoStaff } from "./lib/seedStaff";
+
+// Seed demo staff accounts on startup if enabled
+seedDemoStaff().catch((err) => logger.error({ err }, "Demo staff seed failed"));
 
 const rawPort = process.env["PORT"];
 

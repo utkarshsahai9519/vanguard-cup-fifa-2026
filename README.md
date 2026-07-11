@@ -142,10 +142,22 @@ Then open the frontend URL shown in the terminal (the Vite dev server prints it)
 | Role | How to get it |
 |------|---------------|
 | `fan` | Default role for all new users |
-| `staff` | Create an account at `/staff/sign-up`, or sign in with `staff@vanguard26.com`, `ops@vanguard26.com`, or `security@vanguard26.com` |
+| `staff` | Create an account at `/staff/sign-up`, or sign in with the demo staff accounts below |
 | `admin` | Assign manually in Clerk public metadata or DB |
 
 Staff routes are guarded both client-side and server-side.
+
+### Demo staff credentials
+
+When `SEED_STAFF_ON_STARTUP=true` is set, the server auto-creates three verified staff accounts on startup (no OTP):
+
+| Email | Password |
+|-------|----------|
+| `staff@vanguard26.com` | `Vanguard2026!` (or `STAFF_DEMO_PASSWORD`) |
+| `ops@vanguard26.com` | `Vanguard2026!` (or `STAFF_DEMO_PASSWORD`) |
+| `security@vanguard26.com` | `Vanguard2026!` (or `STAFF_DEMO_PASSWORD`) |
+
+These accounts are created directly via the Clerk Backend API, so the email addresses are verified and **email/OTP verification is not required** to sign in.
 
 ---
 

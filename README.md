@@ -155,6 +155,7 @@ Staff routes are guarded both client-side and server-side.
 |-------|-----|------|
 | `/` | Everyone | Landing page with role-aware cards |
 | `/sign-in`, `/sign-up` | Guests | Clerk-powered branded access terminal |
+| `/staff/sign-up` | Guests | Create a Command Center (staff) account |
 | `/fan` | Fans | Fan experience hub (AI concierge, countdown, zone pulse) |
 | `/fan/wayfinding` | Fans | Interactive stadium map + route directions |
 | `/fan/booking` | Fans | Seat booking with SVG stadium grid |

@@ -1,36 +1,55 @@
-# [Project name]
+# Vanguard Cup: FIFA 2026 Smart Stadium Operations & Fan Experience Hub
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A GenAI-enabled full-stack app for FIFA World Cup 2026 stadium operations. Two personas: **fans** get an AI concierge and wayfinding; **stadium staff** get a real-time command center with telemetry, incident reporting, and AI resource allocation.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- `pnpm --filter @workspace/vanguard-cup run dev` — frontend (port from env)
+- `pnpm --filter @workspace/api-server run dev` — API server (port 8080)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `DATABASE_URL` — Postgres connection string
+- Required env: `OPENAI_API_KEY` — OpenAI key for AI features (concierge, incident analysis, allocator)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite + Tailwind CSS + Wouter router + Framer Motion + Recharts
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
+- AI: OpenAI `gpt-4o-mini` (direct SDK, not Replit integration)
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `lib/api-spec/openapi.yaml` — single source of truth for all API contracts
+- `lib/db/src/schema/` — Drizzle table definitions: users, stadium_zones, incidents, mock_telemetry
+- `artifacts/api-server/src/routes/` — Express route handlers (zones, incidents, telemetry, users, dashboard, ai)
+- `artifacts/api-server/src/lib/openai.ts` — OpenAI client singleton
+- `artifacts/vanguard-cup/src/pages/` — React pages (fan/*, staff/*)
+- `lib/api-client-react/src/generated/` — Generated React Query hooks (do not edit)
+- `lib/api-zod/src/generated/` — Generated Zod schemas for server validation (do not edit)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- OpenAPI-first: all API contracts defined in `openapi.yaml`, hooks and Zod schemas auto-generated via Orval.
+- AI incident analysis is synchronous (not streaming) — cleaner UX for a form-submit workflow.
+- Dashboard summary aggregates in SQL at request time (no caching needed at this scale).
+- Telemetry is mock data seeded at startup; a real deployment would stream from sensors.
+- Two-persona role selector on landing; no auth required for demo.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Fan Experience Hub** (`/fan`): Multilingual AI concierge (EN/ES/FR/AR/PT/DE/ZH), match schedule, zone wayfinding
+- **Fan Wayfinding** (`/fan/wayfinding`): All stadium zones with density bars, wait times, and status badges
+- **Staff Dashboard** (`/staff`): Live telemetry grid, zone alerts, open incident feed — polls every 30s
+- **Incident Reporter** (`/staff/incidents`): Free-text incident submission → AI auto-categorizes, assigns priority, suggests action
+- **Smart Allocator** (`/staff/allocator`): Chat interface → AI generates volunteer/resource allocation plan with bullet steps
+- **Telemetry Detail** (`/staff/telemetry`): Per-zone metric charts using Recharts
 
 ## User preferences
 
@@ -38,7 +57,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- After any OpenAPI spec change, run `pnpm --filter @workspace/api-spec run codegen` before touching frontend or backend code.
+- The API server must be rebuilt (`pnpm run build`) after route changes before the changes take effect in dev mode.
+- Do not inline request bodies in the OpenAPI spec — always `$ref` named component schemas to avoid Orval TS2308 collisions.
 
 ## Pointers
 

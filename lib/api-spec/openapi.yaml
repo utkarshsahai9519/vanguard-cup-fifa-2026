@@ -3,13 +3,25 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Vanguard Cup - FIFA 2026 Smart Stadium Operations & Fan Experience Hub API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: zones
+    description: Stadium zone operations
+  - name: incidents
+    description: Incident management
+  - name: telemetry
+    description: Stadium telemetry data
+  - name: users
+    description: User management
+  - name: dashboard
+    description: Dashboard and summary views
+  - name: ai
+    description: AI-powered features (concierge, allocator)
 paths:
   /healthz:
     get:
@@ -24,6 +36,287 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /zones:
+    get:
+      operationId: listZones
+      tags: [zones]
+      summary: List all stadium zones
+      responses:
+        "200":
+          description: List of zones
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StadiumZone"
+
+  /zones/{id}:
+    get:
+      operationId: getZone
+      tags: [zones]
+      summary: Get a single zone
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Zone details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StadiumZone"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    patch:
+      operationId: updateZone
+      tags: [zones]
+      summary: Update zone status or density
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ZoneUpdate"
+      responses:
+        "200":
+          description: Updated zone
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StadiumZone"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /incidents:
+    get:
+      operationId: listIncidents
+      tags: [incidents]
+      summary: List all incidents
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of incidents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Incident"
+    post:
+      operationId: createIncident
+      tags: [incidents]
+      summary: Report a new incident (AI-analyzed)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IncidentInput"
+      responses:
+        "201":
+          description: Created incident with AI analysis
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Incident"
+
+  /incidents/{id}:
+    get:
+      operationId: getIncident
+      tags: [incidents]
+      summary: Get a single incident
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Incident details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Incident"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+    patch:
+      operationId: updateIncident
+      tags: [incidents]
+      summary: Update incident status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/IncidentStatusUpdate"
+      responses:
+        "200":
+          description: Updated incident
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Incident"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+
+  /telemetry:
+    get:
+      operationId: listTelemetry
+      tags: [telemetry]
+      summary: Get latest telemetry for all zones
+      responses:
+        "200":
+          description: Telemetry readings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TelemetryReading"
+
+  /telemetry/{zoneId}:
+    get:
+      operationId: getTelemetryByZone
+      tags: [telemetry]
+      summary: Get telemetry history for a specific zone
+      parameters:
+        - name: zoneId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Telemetry for zone
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TelemetryReading"
+
+  /users:
+    get:
+      operationId: listUsers
+      tags: [users]
+      summary: List users
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create a user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "201":
+          description: Created user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /dashboard/summary:
+    get:
+      operationId: getDashboardSummary
+      tags: [dashboard]
+      summary: Get aggregated stadium dashboard summary
+      responses:
+        "200":
+          description: Dashboard summary with zone stats, active incidents, and alerts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardSummary"
+
+  /ai/concierge:
+    post:
+      operationId: askConcierge
+      tags: [ai]
+      summary: Ask the multilingual AI stadium concierge
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ConciergeInput"
+      responses:
+        "200":
+          description: AI concierge response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ConciergeResponse"
+
+  /ai/allocator:
+    post:
+      operationId: askAllocator
+      tags: [ai]
+      summary: Query the AI smart volunteer/asset allocator
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AllocatorInput"
+      responses:
+        "200":
+          description: AI allocation plan
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AllocatorResponse"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +327,209 @@ components:
       required:
         - status
 
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    StadiumZone:
+      type: object
+      required: [id, name, currentDensityScore, waitTimeMins, status, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        currentDensityScore:
+          type: number
+          description: Density score 0-100
+        waitTimeMins:
+          type: number
+        status:
+          type: string
+          enum: [normal, busy, critical, closed]
+        createdAt:
+          type: string
+          format: date-time
+
+    ZoneUpdate:
+      type: object
+      properties:
+        currentDensityScore:
+          type: number
+        waitTimeMins:
+          type: number
+        status:
+          type: string
+          enum: [normal, busy, critical, closed]
+
+    Incident:
+      type: object
+      required: [id, description, category, priority, status, createdAt]
+      properties:
+        id:
+          type: integer
+        description:
+          type: string
+        category:
+          type: string
+          enum: [safety, security, maintenance, medical, crowd_control, other]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        status:
+          type: string
+          enum: [open, in_progress, resolved]
+        recommendedAction:
+          type: ["string", "null"]
+        reporterId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    IncidentInput:
+      type: object
+      required: [description]
+      properties:
+        description:
+          type: string
+          minLength: 5
+        reporterId:
+          type: integer
+
+    IncidentStatusUpdate:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [open, in_progress, resolved]
+        priority:
+          type: string
+          enum: [low, medium, high, critical]
+        recommendedAction:
+          type: string
+
+    TelemetryReading:
+      type: object
+      required: [id, zoneId, zoneName, metricType, value, timestamp]
+      properties:
+        id:
+          type: integer
+        zoneId:
+          type: integer
+        zoneName:
+          type: string
+        metricType:
+          type: string
+          enum: [crowd_density, wait_time, concession_level, waste_accumulation, transit_congestion]
+        value:
+          type: number
+        timestamp:
+          type: string
+          format: date-time
+
+    User:
+      type: object
+      required: [id, username, role, createdAt]
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        role:
+          type: string
+          enum: [fan, staff, admin]
+        languagePreference:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+          format: date-time
+
+    UserInput:
+      type: object
+      required: [username, role]
+      properties:
+        username:
+          type: string
+          minLength: 2
+        role:
+          type: string
+          enum: [fan, staff, admin]
+        languagePreference:
+          type: string
+
+    DashboardSummary:
+      type: object
+      required: [totalZones, criticalZones, busyZones, openIncidents, criticalIncidents, avgDensity, avgWaitTime, recentIncidents, zoneAlerts]
+      properties:
+        totalZones:
+          type: integer
+        criticalZones:
+          type: integer
+        busyZones:
+          type: integer
+        openIncidents:
+          type: integer
+        criticalIncidents:
+          type: integer
+        avgDensity:
+          type: number
+        avgWaitTime:
+          type: number
+        recentIncidents:
+          type: array
+          items:
+            $ref: "#/components/schemas/Incident"
+        zoneAlerts:
+          type: array
+          items:
+            $ref: "#/components/schemas/StadiumZone"
+
+    ConciergeInput:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          minLength: 1
+        language:
+          type: string
+          description: BCP-47 language code (e.g. en, es, fr, ar, zh)
+        context:
+          type: string
+          description: Optional extra context (e.g. current zone)
+
+    ConciergeResponse:
+      type: object
+      required: [reply, language]
+      properties:
+        reply:
+          type: string
+        language:
+          type: string
+
+    AllocatorInput:
+      type: object
+      required: [query]
+      properties:
+        query:
+          type: string
+          minLength: 5
+        zoneContext:
+          type: string
+          description: Optional zone-specific context
+
+    AllocatorResponse:
+      type: object
+      required: [plan, recommendations]
+      properties:
+        plan:
+          type: string
+        recommendations:
+          type: array
+          items:
+            type: string

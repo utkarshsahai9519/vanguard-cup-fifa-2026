@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 40" fill="none">
+  <rect width="120" height="40" rx="6" fill="#0a0f1e"/>
+  <polygon points="10,8 22,8 16,32" fill="#00b8ff" opacity="0.9"/>
+  <polygon points="18,8 30,8 24,32" fill="#00b8ff" opacity="0.5"/>
+  <text x="36" y="27" font-family="Outfit, sans-serif" font-weight="800" font-size="16" fill="#ffffff" letter-spacing="1">V</text>
+  <text x="47" y="27" font-family="Outfit, sans-serif" font-weight="800" font-size="16" fill="#00b8ff" letter-spacing="1">2026</text>
+</svg>

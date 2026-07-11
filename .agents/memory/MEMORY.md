@@ -1,0 +1,5 @@
+- [Clerk Auth Setup](clerk-auth-setup.md) — Replit-managed Clerk provisioned; dev key warning in console is normal and expected.
+- [RBAC & User Sync](rbac-user-sync.md) — Role stored in Clerk publicMetadata + local DB; POST /api/users/sync does JIT provisioning on sign-in.
+- [DB Schema Notes](db-schema-notes.md) — Schema pushed via direct SQL (drizzle-kit push needs TTY); seat_bookings unique constraint prevents double-booking.
+- [AI Provider](ai-provider.md) — Chatbot uses Anthropic (claude-haiku-4-5) via ANTHROPIC_API_KEY; OpenAI key was quota-exhausted and removed from ai.ts.
+- [Clerk Client Usage](clerk-client-usage.md) — clerkClient from @clerk/express v2 is a pre-built instance, NOT a factory function — never call clerkClient().

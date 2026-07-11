@@ -8,7 +8,7 @@ import {
   UpdateIncidentBody,
   UpdateIncidentParams,
 } from "@workspace/api-zod";
-import { openai } from "../lib/openai";
+import { anthropic } from "../lib/anthropic";
 
 const router = Router();
 
@@ -57,28 +57,22 @@ router.post("/incidents", async (req, res) => {
     let recommendedAction: string = "Assess situation and follow standard protocol.";
 
     try {
-      const completion = await openai.chat.completions.create({
-        model: "gpt-4o-mini",
+      const message = await anthropic.messages.create({
+        model: "claude-haiku-4-5",
         max_tokens: 300,
-        messages: [
-          {
-            role: "system",
-            content: `You are a FIFA 2026 stadium operations AI. Analyze the incident description and respond with ONLY a JSON object with these fields:
+        system: `You are a FIFA 2026 stadium operations AI. Analyze the incident description and respond with ONLY a JSON object with these fields:
 - category: one of [safety, security, maintenance, medical, crowd_control, other]
 - priority: one of [low, medium, high, critical]
 - recommendedAction: a concise, actionable response plan in 1-2 sentences
 
 Respond with ONLY the JSON object, no other text.`,
-          },
-          {
-            role: "user",
-            content: body.data.description,
-          },
-        ],
+        messages: [{ role: "user", content: body.data.description }],
       });
 
-      const raw = completion.choices[0]?.message?.content?.trim() ?? "{}";
-      const parsed = JSON.parse(raw);
+      const raw =
+        message.content[0]?.type === "text" ? message.content[0].text.trim() : "{}";
+      const cleaned = raw.replace(/^```json?\s*/i, "").replace(/```\s*$/i, "").trim();
+      const parsed = JSON.parse(cleaned);
       if (parsed.category) category = parsed.category;
       if (parsed.priority) priority = parsed.priority;
       if (parsed.recommendedAction) recommendedAction = parsed.recommendedAction;

@@ -11,6 +11,7 @@ import { Home } from "@/pages/Home";
 import { FanHub } from "@/pages/fan/FanHub";
 import { Wayfinding } from "@/pages/fan/Wayfinding";
 import { Booking } from "@/pages/fan/Booking";
+import { StaffSignUp } from "@/pages/StaffSignUp";
 import { StaffDashboard } from "@/pages/staff/Dashboard";
 import { Incidents } from "@/pages/staff/Incidents";
 import { Allocator } from "@/pages/staff/Allocator";
@@ -175,6 +176,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/sign-in/*?" component={SignInPage} />
       <Route path="/sign-up/*?" component={SignUpPage} />
+      <Route path="/staff/sign-up" component={StaffSignUp} />
 
       {/* Fan routes — require sign-in */}
       <Route path="/fan">

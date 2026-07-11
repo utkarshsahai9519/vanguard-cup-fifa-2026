@@ -122,19 +122,18 @@ export function Home() {
               </div>
             </Link>
           ) : (
-            <div className="relative bg-card border border-border rounded-2xl p-6 opacity-60">
-              <div className="absolute top-4 right-4">
-                <Lock size={14} className="text-muted-foreground" />
+            <Link href="/staff/sign-up">
+              <div className="group cursor-pointer bg-card border border-border hover:border-amber-400/40 rounded-2xl p-6 transition-all hover:shadow-[0_0_30px_rgba(251,191,36,0.08)] hover:-translate-y-0.5">
+                <div className="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/20 flex items-center justify-center text-amber-400 mb-4 group-hover:scale-105 transition-transform">
+                  <Shield size={26} />
+                </div>
+                <h2 className="text-xl font-bold text-white mb-1">Command Center</h2>
+                <p className="text-muted-foreground text-sm mb-4">Monitor telemetry, manage incidents, and allocate resources.</p>
+                <span className="text-amber-400 text-sm font-semibold flex items-center gap-1 group-hover:gap-2 transition-all">
+                  Register for staff access <ChevronRight size={16} />
+                </span>
               </div>
-              <div className="w-14 h-14 rounded-2xl bg-muted/20 border border-border flex items-center justify-center text-muted-foreground mb-4">
-                <Shield size={26} />
-              </div>
-              <h2 className="text-xl font-bold text-white mb-1">Command Center</h2>
-              <p className="text-muted-foreground text-sm mb-4">Monitor telemetry, manage incidents, and allocate resources.</p>
-              <span className="text-muted-foreground text-xs font-mono">
-                {isSignedIn ? "Staff credentials required" : "Sign in required · Staff only"}
-              </span>
-            </div>
+            </Link>
           )}
         </motion.div>
 

@@ -142,7 +142,7 @@ Then open the frontend URL shown in the terminal (the Vite dev server prints it)
 | Role | How to get it |
 |------|---------------|
 | `fan` | Default role for all new users |
-| `staff` | Sign in with `staff@vanguard26.com`, `ops@vanguard26.com`, or `security@vanguard26.com` |
+| `staff` | Create an account at `/staff/sign-up`, or sign in with `staff@vanguard26.com`, `ops@vanguard26.com`, or `security@vanguard26.com` |
 | `admin` | Assign manually in Clerk public metadata or DB |
 
 Staff routes are guarded both client-side and server-side.

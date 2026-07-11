@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Vanguard Cup: FIFA 2026 Hub"
+version = "1.0.0"
+id = "artifacts/vanguard-cup"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24955
+
+[services.development]
+run = "pnpm --filter @workspace/vanguard-cup run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/vanguard-cup", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/vanguard-cup/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24955"
+BASE_PATH = "/"

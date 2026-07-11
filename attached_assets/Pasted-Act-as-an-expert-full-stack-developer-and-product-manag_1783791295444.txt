@@ -1,0 +1,37 @@
+Act as an expert full-stack developer and product manager. Build a comprehensive full-stack MVP named "Vanguard Cup: FIFA 2026 Smart Stadium Operations & Fan Experience Hub" using Python (Flask/FastAPI) or Node.js (Express) for the backend, and a clean, modern UI (Tailwind CSS, HTML5/JS or React) for the frontend. Use Replit's native PostgreSQL database for data persistence.
+
+### Project Objective
+Create a GenAI-enabled stadium operations and tournament experience hub for the FIFA World Cup 2026. The solution targets two primary user types through a single interface: Fans/Attendees and Stadium Staff/Volunteers. It leverages GenAI to provide real-time crowd insights, multi-lingual navigation assistance, operational decision support, and accessibility aids.
+
+### Core User Personas & Features
+1. Fan & Attendee Experience:
+   - Multilingual AI Concierge: An interactive chat interface utilizing an LLM (mocked via OpenAI/Anthropic API or an intelligent system prompt) providing instant answers regarding stadium navigation, transportation schedules, gate entries, accessibility routes, and stadium sustainability guidelines in multiple languages.
+   - Dynamic Wayfinding & Smart Schedule: An interactive interface showcasing match timetables, stadium zone details, and real-time transit/gate options based on user selections.
+
+2. Organizer, Staff & Volunteer Hub (Operational Intelligence):
+   - Real-Time Decision Support Dashboard: A control panel displaying mock stadium telemetry data (Crowd Density by Zone, Gate Wait Times, Transit Congestion, Concession Levels, Sustainability metrics like waste accumulation).
+   - GenAI Dispatch & Incident Reporter: An operational tool where staff can type an incident report (e.g., "Water spill near Gate G3 creating a slip hazard" or "Heavy congestion at North Security gate"). The AI must parse the text, automatically categorize it, assign a priority level, suggest an operational response plan, and log it to the database.
+   - Smart Asset Allocator: A predictive tab where organizers can ask the AI questions like "How should we adjust volunteer placement for the upcoming match based on expected high density at the East Gate?" and receive tailored allocation plans.
+
+### Data Model & Persistence (PostgreSQL)
+Implement a robust relational database schema:
+- users: id, username, role (fan, staff, admin), language_preference, created_at.
+- stadium_zones: id, name (e.g., North Gate, Concourse B), current_density_score, wait_time_mins, status.
+- incidents: id, description, category, priority, status (open, resolved), recommended_action, reporter_id, created_at.
+- mock_telemetry: id, zone_id, metric_type, value, timestamp.
+
+### Product & UX Quality Guidelines
+- Include a Text-First Buffer explaining how the system operates before displaying charts or tools.
+- Design a clean, high-contrast UI tailored for smartphone use in loud, crowded environments (large buttons, distinct visual spacing, clear notifications).
+- Seed the database with 5-10 realistic sample records for zones, telemetry data, and active incident tickets so the app is instantly functional and demoable upon first deployment.
+- Implement clear error boundaries and loading states for all AI-generated actions.
+
+### Implementation Strategy
+Please follow these steps exactly:
+1. Restate this plan in 3-5 bullets to confirm your understanding before generating code.
+2. Outline the complete database schema and print it out.
+3. Build the backend routes, database initialization scripts, and mock data seed files.
+4. Construct the frontend interface, utilizing beautiful components, responsive design, and dynamic data binding.
+5. Provide a simple walkthrough for testing both the fan assistant and the staff dashboard.
+
+Do not write everything in a single massive file; use a clean modular structure (e.g., model/route split or unified modular app architecture). Let's build this incrementally!
